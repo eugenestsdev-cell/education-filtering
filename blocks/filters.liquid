@@ -214,7 +214,7 @@
                         if block_settings.filter_style != 'vertical'
                           assign should_render_clear = true
                         else
-                          assign should_render_clear = false
+                          assign should_render_clear = true
                         endif
 
                         render 'price-filter', filter: filter, filter_style: block_settings.filter_style, should_render_clear: should_render_clear, id_prefix: 'horizontal'
@@ -230,7 +230,7 @@
                         if block_settings.filter_style != 'vertical'
                           assign should_render_clear = true
                         else
-                          assign should_render_clear = false
+                          assign should_render_clear = true
                         endif
                         render 'list-filter', filter: filter, filter_style: block_settings.filter_style, active_value_count: active_value_count, should_render_clear: should_render_clear, show_swatch_label: block_settings.show_swatch_label, sectionId: section.id
                       %}
@@ -351,7 +351,7 @@
                 class="filter-count-bubble__text"
                 aria-hidden="true"
               >
-                {{ total_active_values }}
+                {{ products_count }}
               </span>
             </div>
           {% endif %}
@@ -441,7 +441,7 @@
               id="filters-drawer-bubble"
               {% if total_active_values == 0 %}hidden{% endif %}
             >
-              {{ total_active_values }}
+              {{ products_count }}
             </span>
             {% if total_active_values > 0 %}
               <span class="visually-hidden">
@@ -1067,7 +1067,6 @@
   }
 
   .facets__clear-all-link {
-    display: none;
     cursor: pointer;
     padding: var(--padding-xs);
     color: var(--button-color);
