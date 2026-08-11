@@ -477,7 +477,7 @@
           "type": "text",
           "name": "t:names.header",
           "settings": {
-            "text": "<p>Complementary products</p>",
+            "text": "<p>Complete the Bridal Party</p>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
