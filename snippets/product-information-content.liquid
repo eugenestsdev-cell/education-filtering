@@ -34,6 +34,10 @@
   %}
 {% enddoc %}
 
+<div class="product-information__badges">
+  {% render 'product-badges', product: product %}
+</div>
+
 {% liquid
   # Determine render order based on media position
   if settings.desktop_media_position == 'left'
@@ -324,5 +328,11 @@
   /* If the header is sticky, make product details content stick underneath the header */
   body:has(#header-group #header-component[data-sticky-state='active']) .product-details.sticky-content--desktop {
     --sticky-header-offset: var(--header-height);
+  }
+
+  .product-information__badges {
+    max-width: 580px;
+    margin: 0 auto;
+    margin-bottom: 20px;
   }
 {% endstylesheet %}
