@@ -1,0 +1,68 @@
+{%- doc -%}
+  Renders the list of badges defined by the product.metafields.custom.product_badges
+  metafield (a list of `product_badge` metaobjects with badge_label, text_colour,
+  background_colour, icon, and badge_type fields).
+
+  @param {product} product - Product object
+
+  @example
+  {% render 'product-badges', product: product %}
+{%- enddoc -%}
+
+{% liquid
+  assign product_badges = product.metafields.custom.product_badges.value
+%}
+
+{% if product_badges.size > 0 %}
+  <div class="product-badges" data-testid="product-badges">
+    {% for badge in product_badges %}
+      <span
+        class="product-badge{% if badge.badge_type.value != blank %} product-badge--{{ badge.badge_type.value | handle }}{% endif %}"
+        style="--badge-text-color: {{ badge.text_colour.value }}; --badge-bg-color: {{ badge.background_colour.value }};"
+      >
+        {% if badge.icon.value != blank %}
+          {{
+            badge.icon.value
+            | image_url: width: 32
+            | image_tag: width: 16, height: 16, loading: 'lazy', class: 'product-badge__icon'
+          }}
+        {% endif %}
+        {% if badge.badge_label.value != blank %}
+          <span class="product-badge__label">{{ badge.badge_label.value }}</span>
+        {% endif %}
+      </span>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .product-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .product-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--style-border-radius-buttons, 2rem);
+    color: var(--badge-text-color);
+    background-color: var(--badge-bg-color);
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  .product-badge__icon {
+    display: block;
+    width: 1.6rem;
+    height: 1.6rem;
+    flex-shrink: 0;
+  }
+
+  .product-badge__label {
+    white-space: nowrap;
+  }
+{% endstylesheet %}
