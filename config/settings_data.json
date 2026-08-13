@@ -108,6 +108,13 @@
         "type": "shopify://apps/amp-back-in-stock/blocks/app-embed/bfa6a8c4-24e2-411a-9396-e35031b33f34",
         "disabled": false,
         "settings": {}
+      },
+      "14926935257333466880": {
+        "type": "shopify://apps/geos-geolocation/blocks/location-selector-core/3cd5a431-7aea-4ecd-a807-59b3321c525b",
+        "disabled": false,
+        "settings": {
+          "body_font": "sans_serif_n4"
+        }
       }
     },
     "color_palette": {
